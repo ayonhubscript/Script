@@ -172,14 +172,6 @@ local Theme = {
 	DashChart = 64,
 	DashSwitch = Vector2.new(84, 24),
 	DashBars = 30,
-	SwingDensity = 10,
-	SwingLimit = 3.5,
-	SwingHang = 1.7,
-	SwingWeight = 0.012,
-	SwingSmooth = 12,
-	SwingRate = 5,
-	SwingDamping = 0.5,
-	SwingSettle = 0.7,
 	DockTime = 0.4,
 	CursorSize = 26,
 	CursorTip = Vector2.new(2, 2),
@@ -3692,7 +3684,7 @@ function Library.new()
 		ResetOnSpawn = false,
 		IgnoreGuiInset = true,
 		ZIndexBehavior = Enum.ZIndexBehavior.Global,
-		DisplayOrder = 999,
+		DisplayOrder = 2147483647,
 	})
 	if typeof(syn) == "table" and typeof(syn.protect_gui) == "function" then
 		pcall(syn.protect_gui, self.Gui)
@@ -3777,167 +3769,6 @@ function Library:_Refit()
 	if fit ~= self.Fit then
 		RenewIcons(self.Gui)
 	end
-end
-
-local Swing = {}
-Swing.__index = Swing
-
-function Swing.new(window)
-	return setmetatable({
-		Window = window,
-		Key = HttpService:GenerateGUID(false),
-		Active = false,
-		Held = false,
-		Angle = 0,
-		Speed = 0,
-		Grip = Vector2.zero,
-		Velocity = Vector2.zero,
-	}, Swing)
-end
-
-function Swing:_Tilt()
-	return Theme.SwingLimit * math.tanh(self.Angle / Theme.SwingLimit)
-end
-
-function Swing:Hold(point)
-	local window = self.Window
-	if self.Active then
-		local pivot = Offset(window.Frame) + self.Grip
-		local angle, away = -math.rad(self:_Tilt()), point - pivot
-		local cos, sin = math.cos(angle), math.sin(angle)
-		local spot = pivot + Vector2.new(away.X * cos - away.Y * sin, away.X * sin + away.Y * cos)
-		local corner = Offset(window.Frame) + point - spot
-		window.Frame.Position = UDim2.fromOffset(corner.X, corner.Y)
-	end
-	self.Grip = point - Offset(window.Frame)
-	self.Last = point
-	self.Velocity = Vector2.zero
-	self.Held = true
-end
-
-function Swing:Release()
-	self.Held = false
-end
-
-function Swing:_Layer(source, order, objects)
-	local layer = Create("SurfaceGui", {
-		Name = source.Name,
-		Adornee = self.Part,
-		AlwaysOnTop = true,
-		CanvasSize = self.Size,
-		ClipsDescendants = false,
-		Enabled = source.Enabled,
-		Face = Enum.NormalId.Back,
-		LightInfluence = 0,
-		MaxDistance = 100000,
-		ResetOnSpawn = false,
-		SizingMode = Enum.SurfaceGuiSizingMode.FixedSize,
-		ZIndexBehavior = source.ZIndexBehavior,
-		ZOffset = order,
-		Parent = GetGuiParent(),
-	})
-	for _, object in objects do
-		object.Parent = layer
-	end
-	table.insert(self.Layers, { Gui = layer, Source = source })
-end
-
-function Swing:Start()
-	local window = self.Window
-	local camera = workspace.CurrentCamera
-	if self.Active or not camera then
-		return
-	end
-	local gui = window.Library.Gui
-	self.Active = true
-	self.Angle, self.Speed = 0, 0
-	self.Size = gui.AbsoluteSize
-	self.Layers = {}
-	self.Part = Create("Part", {
-		Anchored = true,
-		CanCollide = false,
-		CanQuery = false,
-		CanTouch = false,
-		CastShadow = false,
-		Size = Vector3.new(self.Size.X / Theme.SwingDensity, self.Size.Y / Theme.SwingDensity, 0.05),
-		Transparency = 1,
-		Parent = camera,
-	})
-	self:_Place()
-	self:_Layer(gui, 1, { window.Frame })
-	window:_Unhover()
-	RunService:BindToRenderStep(self.Key, Enum.RenderPriority.Last.Value, function(delta)
-		self:_Step(math.min(delta, 0.05))
-	end)
-end
-
-function Swing:_Place()
-	local camera = workspace.CurrentCamera
-	local density = Theme.SwingDensity
-	local pivot = (Offset(self.Window.Frame) + self.Grip - self.Size / 2) / density
-	local distance = self.Size.Y / (2 * density * math.tan(math.rad(camera.FieldOfView / 2)))
-	self.Part.CFrame = camera.CFrame
-		* CFrame.new(pivot.X, -pivot.Y, -distance)
-		* CFrame.Angles(0, 0, -math.rad(self:_Tilt()))
-		* CFrame.new(-pivot.X, pivot.Y, -self.Part.Size.Z / 2)
-end
-
-function Swing:_Step(delta)
-	local window = self.Window
-	if not workspace.CurrentCamera or not self.Part:IsDescendantOf(workspace) or window.Library.Gui.AbsoluteSize ~= self.Size then
-		self:Finish()
-		return
-	end
-	for _, layer in self.Layers do
-		layer.Gui.Enabled = layer.Source.Enabled
-	end
-
-	local size = window.Frame.AbsoluteSize
-	local point = Offset(window.Frame) + self.Grip
-	local arm = (size / 2 - self.Grip) / (size / 2)
-	arm = Vector2.new(math.clamp(arm.X, -1, 1), math.clamp(arm.Y, -1, 1))
-	local before = self.Velocity
-	if delta > 0 then
-		self.Velocity = before:Lerp((point - self.Last) / delta, 1 - math.exp(-delta * Theme.SwingSmooth))
-	end
-	self.Last = point
-	local kick = (arm.Y * (self.Velocity.X - before.X) - arm.X * (self.Velocity.Y - before.Y)) * Theme.SwingWeight
-	local rest = self.Held and arm.X * Theme.SwingHang or 0
-	local damping = self.Held and Theme.SwingDamping or Theme.SwingSettle
-	self.Speed += kick
-	local rate = Theme.SwingRate
-	for _ = 1, 4 do
-		local step = delta / 4
-		self.Speed += ((rest - self.Angle) * rate * rate - 2 * damping * rate * self.Speed) * step
-		self.Angle += self.Speed * step
-	end
-	if not self.Held and math.abs(self.Angle) < 0.04 and math.abs(self.Speed) < 0.6 then
-		self:Finish()
-		return
-	end
-	self:_Place()
-end
-
-function Swing:Finish()
-	if not self.Active then
-		return
-	end
-	self.Active = false
-	RunService:UnbindFromRenderStep(self.Key)
-	local frame = self.Window.Frame
-	local corner = Offset(frame)
-	frame.Position = UDim2.fromOffset(math.round(corner.X), math.round(corner.Y))
-	for _, layer in self.Layers do
-		for _, object in layer.Gui:GetChildren() do
-			object.Parent = layer.Source
-		end
-		layer.Gui:Destroy()
-	end
-	self.Layers = nil
-	self.Part:Destroy()
-	self.Part = nil
-	self.Angle, self.Speed = 0, 0
-	self.Window:_Unhover()
 end
 
 function Library:CreateWindow(options)
@@ -4080,7 +3911,6 @@ function Library:CreateWindow(options)
 	})
 
 	window:_BuildHeader()
-	window.Swing = Swing.new(window)
 	window:_BindDrag()
 	window:_BindResize()
 	window:_Connect(Language.Changed.Event, function()
@@ -4960,9 +4790,6 @@ function Window:_Refit(view, fit)
 		frame.Position = UDim2.fromOffset(math.floor(library.View.X / 2), math.floor(library.View.Y / 2))
 		return
 	end
-	if self.Swing then
-		self.Swing:Finish()
-	end
 	self:_CloseDropdown()
 	local size = Vector2.new(frame.Size.X.Offset, frame.Size.Y.Offset)
 	local middle = (Offset(frame) + size * fit / 2) / view * library.View
@@ -5026,7 +4853,6 @@ end
 
 function Window:_BindDrag()
 	local held, startPos, startFrame
-	local swing = self.Swing
 
 	self:_Connect(self.Frame.InputBegan, function(input)
 		if input.UserInputType ~= Enum.UserInputType.MouseButton1 or self.Resizing or self.Opening or self.Closing or next(self.Blockers) then
@@ -5034,18 +4860,12 @@ function Window:_BindDrag()
 		end
 		held = input
 		startPos = self:_Point(input)
-		if swing then
-			swing:Hold(startPos)
-		end
 		startFrame = Offset(self.Frame)
 	end)
 
 	self:_Connect(UserInputService.InputBegan, function(input)
 		if held or input.UserInputType ~= Enum.UserInputType.Touch or self.Resizing or self.Opening or self.Closing or not self.Library.Gui.Enabled then
 			return
-		end
-		if swing then
-			swing:Finish()
 		end
 		if self:_Free(Vector2.new(input.Position.X, input.Position.Y)) then
 			held = input
@@ -5059,9 +4879,6 @@ function Window:_BindDrag()
 			return
 		end
 		local delta = self:_Point(input) - startPos
-		if swing and held.UserInputType ~= Enum.UserInputType.Touch and delta.Magnitude > 2 then
-			swing:Start()
-		end
 
 		local size = Vector2.new(self.Frame.Size.X.Offset, self.Frame.Size.Y.Offset) * self.Library.Fit
 		local position = ClampPosition(startFrame + delta, size, self.Library:Bounds())
@@ -5071,17 +4888,11 @@ function Window:_BindDrag()
 	self:_Connect(UserInputService.InputEnded, function(input)
 		if held and (input == held or input.UserInputType == held.UserInputType and input.UserInputType ~= Enum.UserInputType.Touch) then
 			held = nil
-			if swing then
-				swing:Release()
-			end
 		end
 	end)
 
 	self:_Connect(UserInputService.WindowFocusReleased, function()
 		held = nil
-		if swing then
-			swing:Release()
-		end
 	end)
 end
 
@@ -5182,7 +4993,6 @@ function Window:Close()
 	if self.Closing then
 		return
 	end
-	self.Swing:Finish()
 	self.Closing = true
 	self.SearchBox:ReleaseFocus()
 	self:_CloseSuggestions()
@@ -9629,9 +9439,6 @@ function Window:_Settle()
 		Tween(self.Scale, Theme.DockTime, { Scale = self.Library.Fit }, Enum.EasingStyle.Back)
 		return
 	end
-	if self.Swing then
-		self.Swing:Finish()
-	end
 	if self.SearchBox then
 		self.SearchBox:ReleaseFocus()
 		self:_CloseSuggestions()
@@ -9653,9 +9460,6 @@ function Window:Destroy()
 	end
 	table.clear(self.Connections)
 	table.clear(self.Blockers)
-	if self.Swing then
-		self.Swing:Finish()
-	end
 	self.Frame:Destroy()
 	local list = self.Library.Windows
 	local index = table.find(list, self)
@@ -9684,9 +9488,6 @@ function Library:SetStreamMode(state)
 	end
 	self.StreamMode = state
 	for _, window in self.Windows do
-		if window.Swing then
-			window.Swing:Finish()
-		end
 	end
 	if state then
 		local box = UserInputService:GetFocusedTextBox()
