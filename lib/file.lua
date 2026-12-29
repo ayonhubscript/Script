@@ -114,6 +114,19 @@ local Theme = {
 	StreamKey = Enum.KeyCode.F6,
 	ToggleKey = Enum.KeyCode.RightShift,
 	KeyFile = "ayonlib_key.txt",
+	MobileSize = 46,
+	InfoWidth = 180,
+	InfoRow = 18,
+	CarouselArrow = 16,
+	CarouselButton = 26,
+	CarouselDots = 14,
+	CarouselTime = 0.35,
+	ImageHeight = 120,
+	VideoHeight = 118,
+	InviteHeight = 132,
+	InviteBanner = 56,
+	InviteIcon = 48,
+	InviteRefresh = 120,
 	CommentPadding = 5,
 	CommentGap = 4,
 	CommentTextSize = 12,
@@ -360,7 +373,6 @@ local Theme = {
 	KnobSlider = Color3.fromRGB(255, 255, 255),
 	Liquid = 0,
 	Discord = "https://discord.gg/5XREza7HQY",
-	Website = "millionhub.pro",
 }
 
 local Paths = {
@@ -374,10 +386,10 @@ local Paths = {
 	Check = "M21 7L9 19L3.5 13.5L4.91 12.09L9 16.17L19.59 5.59L21 7Z",
 	Search = "M9.5 3C13.09 3 16 5.91 16 9.5C16 11.11 15.41 12.59 14.44 13.73L14.71 14L15.5 14L20.5 19L19 20.5L14 15.5L14 14.71L13.73 14.44C12.59 15.41 11.11 16 9.5 16C5.91 16 3 13.09 3 9.5C3 5.91 5.91 3 9.5 3M9.5 5C7 5 5 7 5 9.5C5 12 7 14 9.5 14C12 14 14 12 14 9.5C14 7 12 5 9.5 5Z",
 	Discord = "M20.317 4.37C18.761 3.656 17.119 3.146 15.432 2.855C15.4 2.849 15.369 2.864 15.353 2.892C15.142 3.267 14.909 3.756 14.745 4.141C12.9 3.865 11.065 3.865 9.258 4.141C9.095 3.748 8.852 3.267 8.641 2.892C8.625 2.864 8.593 2.85 8.562 2.855C6.875 3.146 5.233 3.655 3.677 4.37C3.664 4.375 3.652 4.385 3.645 4.397C0.533 9.046 -0.319 13.58 0.099 18.058C0.102 18.08 0.113 18.1 0.13 18.114C2.183 19.622 4.172 20.537 6.123 21.143C6.154 21.153 6.188 21.142 6.208 21.116C6.669 20.485 7.081 19.82 7.433 19.122C7.443 19.102 7.444 19.08 7.436 19.059C7.428 19.039 7.412 19.023 7.392 19.016C6.739 18.768 6.118 18.466 5.52 18.124C5.498 18.11 5.483 18.087 5.482 18.062C5.48 18.036 5.492 18.011 5.512 17.996C5.638 17.902 5.764 17.804 5.884 17.704C5.906 17.686 5.936 17.682 5.962 17.694C9.889 19.487 14.142 19.487 18.023 17.694C18.049 17.682 18.079 17.685 18.101 17.703C18.222 17.802 18.347 17.902 18.474 17.996C18.495 18.011 18.506 18.036 18.505 18.061C18.504 18.087 18.49 18.11 18.468 18.123C17.869 18.473 17.243 18.771 16.595 19.015C16.574 19.023 16.558 19.039 16.55 19.059C16.543 19.079 16.544 19.102 16.554 19.122C16.914 19.82 17.326 20.484 17.779 21.115C17.798 21.141 17.832 21.153 17.863 21.143C19.824 20.537 21.813 19.621 23.865 18.114C23.883 18.101 23.895 18.081 23.897 18.059C24.397 12.882 23.059 8.385 20.348 4.398C20.342 4.385 20.33 4.375 20.317 4.37ZM8.02 15.331C6.837 15.331 5.863 14.245 5.863 12.912C5.863 11.579 6.819 10.493 8.02 10.493C9.231 10.493 10.196 11.589 10.177 12.912C10.177 14.246 9.221 15.331 8.02 15.331ZM15.995 15.331C14.812 15.331 13.838 14.245 13.838 12.912C13.838 11.579 14.793 10.493 15.995 10.493C17.206 10.493 18.171 11.589 18.152 12.912C18.152 14.246 17.206 15.331 15.995 15.331Z",
-	Website = "M12.66 2.32L14.27 1.14L16.17 0.53L18.17 0.53L20.07 1.14L21.68 2.32L22.86 3.93L23.47 5.83L23.47 7.83L22.86 9.73L21.68 11.34L18.86 14.16L18.44 14.47L17.95 14.63L17.43 14.63L16.93 14.47L16.51 14.16L16.21 13.74L16.05 13.25L16.05 12.73L16.21 12.23L16.51 11.81L19.33 8.99L19.89 8.22L20.19 7.31L20.19 6.35L19.89 5.44L19.33 4.67L18.56 4.11L17.65 3.81L16.69 3.81L15.78 4.11L15.01 4.67L12.19 7.49L11.77 7.79L11.27 7.95L10.75 7.95L10.26 7.79L9.84 7.49L9.53 7.07L9.37 6.57L9.37 6.05L9.53 5.56L9.84 5.14ZM11.34 21.68L9.73 22.86L7.83 23.47L5.83 23.47L3.93 22.86L2.32 21.68L1.14 20.07L0.53 18.17L0.53 16.17L1.14 14.27L2.32 12.66L5.14 9.84L5.56 9.53L6.05 9.37L6.57 9.37L7.07 9.53L7.49 9.84L7.79 10.26L7.95 10.75L7.95 11.27L7.79 11.77L7.49 12.19L4.67 15.01L4.11 15.78L3.81 16.69L3.81 17.65L4.11 18.56L4.67 19.33L5.44 19.89L6.35 20.19L7.31 20.19L8.22 19.89L8.99 19.33L11.81 16.51L12.23 16.21L12.73 16.05L13.25 16.05L13.74 16.21L14.16 16.51L14.47 16.93L14.63 17.43L14.63 17.95L14.47 18.44L14.16 18.86ZM13.64 8.01L14.07 7.70L14.56 7.54L15.08 7.54L15.57 7.70L15.99 8.01L16.30 8.43L16.46 8.92L16.46 9.44L16.30 9.93L15.99 10.36L10.36 15.99L9.93 16.30L9.44 16.46L8.92 16.46L8.43 16.30L8.01 15.99L7.70 15.57L7.54 15.08L7.54 14.56L7.70 14.07L8.01 13.64Z",
 	Added = "M10 4L14 4L14 10L20 10L20 14L14 14L14 20L10 20L10 14L4 14L4 10L10 10L10 4Z",
 	Removed = "M4 10L20 10L20 14L4 14L4 10Z",
 	Improved = "M12 3L20 11L17.2 13.8L14 10.6L14 21L10 21L10 10.6L6.8 13.8L4 11L12 3Z",
+	Play = "M8 5.14L19 12L8 18.86Z",
 	Minimize = "M20 14L4 14L4 10L20 10",
 	Close = "M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z",
 }
@@ -2706,6 +2718,15 @@ do
 		end
 	end
 end
+for source, text in {
+	["Copied! Paste it in your browser."] = "Copiado! Cole no seu navegador.",
+	["Couldn't load this server."] = "Não deu para carregar o servidor.",
+	["Video"] = "Vídeo",
+	["Videos"] = "Vídeos",
+	["Images"] = "Imagens",
+} do
+	Language:Add(source, text)
+end
 Language:Load()
 
 local function Create(class, props, children)
@@ -3093,7 +3114,7 @@ local function GroupWidth(count)
 end
 
 local function ActionsWidth()
-	return GroupWidth(2) + Theme.GroupGap + GroupWidth(2)
+	return GroupWidth(1) + Theme.GroupGap + GroupWidth(2)
 end
 
 local function AccentColor(x, phase)
@@ -3695,6 +3716,9 @@ function Library.new()
 	end)
 	self:_Measure()
 	self.Cursor = Cursor.new(self)
+	self.Connections = {}
+	self:_BuildInfo()
+	self:_BuildMobile()
 	self.Gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
 		self.FitToken = (self.FitToken or 0) + 1
 		local token = self.FitToken
@@ -3761,6 +3785,8 @@ function Library:_Refit()
 	if self.Cursor then
 		self.Cursor:SetSize(self.Cursor.Percent)
 	end
+	self.Info.UIScale.Scale = self.Fit
+	self.Mobile.UIScale.Scale = self.Fit
 	for _, note in self.Notes do
 		note.Scale.Scale = self.Fit
 		note:_Measure()
@@ -3775,6 +3801,12 @@ function Library:CreateWindow(options)
 	options = options or {}
 	if options.ToggleKey and not self.SavedKey then
 		self.ToggleKey = KeyBind.Resolve(options.ToggleKey)
+	end
+	if options.MobileButton ~= nil then
+		self:SetMobileButton(options.MobileButton)
+	end
+	if options.FunctionsInfo ~= nil then
+		self:SetFunctionsInfo(options.FunctionsInfo)
 	end
 
 	local minSize = options.MinSize or Vector2.new(500, 320)
@@ -4112,11 +4144,6 @@ local function DrawGlyph(name, size)
 			local u, v = math.abs(x), math.abs(y)
 			local t = math.min(4.8, (u + v) / 2)
 			return (u - t) ^ 2 + (v - t) ^ 2 <= 3.1
-		elseif name == "Website" then
-			local u, v = math.abs(x - y) / math.sqrt(2), math.abs(x + y) / math.sqrt(2)
-			return math.max(0, u - 3) ^ 2 + v * v <= 1.25 ^ 2
-				or math.abs(math.sqrt(math.max(0, u - 5.5) ^ 2 + v * v) - 3.55) <= 1.25 and u >= 2.5
-				or (u - 2.5) ^ 2 + (v - 3.55) ^ 2 <= 1.25 ^ 2
 		elseif name == "Search" then
 			local t = math.clamp((x + y) / 2, 3, 7.7)
 			return math.abs(math.sqrt(x * x + y * y) - 4.5) <= 1.32 or (x - t) ^ 2 + (y - t) ^ 2 <= 2.1
@@ -4333,24 +4360,20 @@ function Window:_BuildHeader()
 		})
 	end
 
-	local links = group("Links", 1, 2)
+	local links = group("Links", 1, 1)
 	local controls = group("Controls", 2, 2)
 	self.Groups = { links, controls }
 
 	self.Buttons = {
 		self:_HeaderButton(links, "Discord", "Discord", 1, "Accent"),
-		self:_HeaderButton(links, "Website", "Website", 2, "Accent"),
 		self:_HeaderButton(controls, "Minimize", "Minimize", 1),
 		self:_HeaderButton(controls, "Close", "Close", 2, "Danger"),
 	}
 
-	local discord, website, minimize, close = table.unpack(self.Buttons)
+	local discord, minimize, close = table.unpack(self.Buttons)
 
 	self:_Connect(discord.Button.MouseButton1Click, function()
 		self:_Copied(discord, self:_Invite())
-	end)
-	self:_Connect(website.Button.MouseButton1Click, function()
-		self:_Copied(website, CopyText(Theme.Website))
 	end)
 	self:_Connect(minimize.Button.MouseButton1Click, function()
 		self:ToggleMinimize()
@@ -5701,6 +5724,7 @@ function Toggle:Set(value)
 	self.Value = value
 	self:_Paint(Theme.FillTime)
 	self.Section.Window:_Mirror(self)
+	self.Section.Window.Library:_RefreshInfo()
 	if typeof(self.Callback) == "function" then
 		task.spawn(self.Callback, value)
 	end
@@ -6953,6 +6977,8 @@ function Section:CreateDropdown(options)
 	dropdown.Options = table.clone(options.Options)
 	dropdown.Multi = options.Multi == true
 	dropdown.Literal = options.Translate == false
+	dropdown.Searchable = options.Search == true or options.Search == nil and #dropdown.Options > Theme.OptionMax
+	local top = dropdown.Searchable and Theme.OptionHeight + Theme.OptionsPadding or 0
 	dropdown.Selected = {}
 	dropdown.Rows = {}
 	dropdown.Opened = false
@@ -7043,7 +7069,7 @@ function Section:CreateDropdown(options)
 		BackgroundColor3 = Paint.Dropdown,
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
-		Size = UDim2.fromOffset(Theme.OptionsWidth, math.min(#dropdown.Options, Theme.OptionMax) * Theme.OptionHeight + Theme.OptionsPadding * 2),
+		Size = UDim2.fromOffset(Theme.OptionsWidth, top + math.min(#dropdown.Options, Theme.OptionMax) * Theme.OptionHeight + Theme.OptionsPadding * 2),
 		Visible = false,
 		ZIndex = 50,
 		Parent = window.Frame,
@@ -7060,8 +7086,8 @@ function Section:CreateDropdown(options)
 		Name = "List",
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
-		Position = UDim2.fromOffset(Theme.OptionsPadding, Theme.OptionsPadding),
-		Size = UDim2.new(1, -Theme.OptionsPadding * 2, 1, -Theme.OptionsPadding * 2),
+		Position = UDim2.fromOffset(Theme.OptionsPadding, Theme.OptionsPadding + top),
+		Size = UDim2.new(1, -Theme.OptionsPadding * 2, 1, -Theme.OptionsPadding * 2 - top),
 		CanvasSize = UDim2.fromOffset(0, #dropdown.Options * Theme.OptionHeight),
 		ScrollBarThickness = 0,
 		ScrollingDirection = Enum.ScrollingDirection.Y,
@@ -7071,6 +7097,9 @@ function Section:CreateDropdown(options)
 
 	for i, option in dropdown.Options do
 		dropdown:_CreateRow(option, i)
+	end
+	if dropdown.Searchable then
+		dropdown:_BuildSearch()
 	end
 
 	window:_Connect(dropdown.Button:GetPropertyChangedSignal("AbsolutePosition"), function()
@@ -7345,10 +7374,89 @@ function Dropdown:SetOpen(state)
 	}).Completed:Connect(function()
 		if not self.Opened then
 			popup.Visible = false
+			if self.SearchBox then
+				self.SearchBox.Text = ""
+			end
 			self.List.CanvasPosition = Vector2.zero
 			window.Blockers[popup] = nil
 		end
 	end)
+end
+
+function Dropdown:_BuildSearch()
+	local field = Create("Frame", {
+		Name = "Search",
+		BackgroundColor3 = Paint.Highlight,
+		BackgroundTransparency = Theme.SearchFocus,
+		BorderSizePixel = 0,
+		Position = UDim2.fromOffset(Theme.OptionsPadding, Theme.OptionsPadding),
+		Size = UDim2.new(1, -Theme.OptionsPadding * 2, 0, Theme.OptionHeight),
+		ZIndex = 52,
+		Parent = self.Popup,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(0, 6) }),
+	})
+	Create("ImageLabel", {
+		Name = "Icon",
+		AnchorPoint = Vector2.new(0, 0.5),
+		BackgroundTransparency = 1,
+		ImageColor3 = Paint.Text,
+		ImageContent = PathIcon("Search", 12) or Content.none,
+		ImageTransparency = 0.4,
+		Position = UDim2.new(0, Theme.OptionTextX, 0.5, 0),
+		Size = UDim2.fromOffset(12, 12),
+		ZIndex = 53,
+		Parent = field,
+	})
+	self.SearchBox = Create("TextBox", {
+		Name = "Box",
+		BackgroundTransparency = 1,
+		ClearTextOnFocus = false,
+		ClipsDescendants = true,
+		FontFace = Theme.TabFont,
+		PlaceholderColor3 = Paint.Muted,
+		PlaceholderText = Theme.SearchPlaceholder,
+		Position = UDim2.fromOffset(Theme.OptionTextX * 2 + 12, 0),
+		Size = UDim2.new(1, -Theme.OptionTextX * 3 - 12, 1, 0),
+		Text = "",
+		TextColor3 = Paint.Text,
+		TextSize = Theme.OptionTextSize,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		ZIndex = 53,
+		Parent = field,
+	})
+	self.Empty = Create("TextLabel", {
+		Name = "Empty",
+		BackgroundTransparency = 1,
+		FontFace = Theme.TabFont,
+		Size = UDim2.new(1, 0, 0, Theme.OptionHeight),
+		Text = Theme.SuggestionEmpty,
+		TextColor3 = Paint.Muted,
+		TextSize = Theme.OptionTextSize,
+		Visible = false,
+		ZIndex = 52,
+		Parent = self.List,
+	})
+	self.Window:_Connect(self.SearchBox:GetPropertyChangedSignal("Text"), function()
+		self:_Filter(self.SearchBox.Text)
+	end)
+	self.Window:_Block(self.SearchBox)
+end
+
+function Dropdown:_Filter(text)
+	local query = Language.Fold(text):match("^%s*(.-)%s*$")
+	local shown = 0
+	for _, row in self.Rows do
+		local match = query == "" or Language:Locate(tostring(row.Option), query) ~= nil
+		row.Button.Visible = match
+		if match then
+			row.Button.Position = UDim2.fromOffset(0, shown * Theme.OptionHeight)
+			shown += 1
+		end
+	end
+	self.Empty.Visible = shown == 0
+	self.List.CanvasSize = UDim2.fromOffset(0, math.max(shown, 1) * Theme.OptionHeight)
+	self.List.CanvasPosition = Vector2.zero
 end
 
 function Window:_CloseDropdown()
@@ -9377,18 +9485,1012 @@ function Lock.Extend(class, find)
 	end
 end
 
+local function Fetch(url)
+	local ok, body = pcall(function()
+		return game:HttpGet(url)
+	end)
+	if ok and typeof(body) == "string" then
+		return body
+	end
+	local send = GetRequest()
+	local response = send and send({ Url = url, Method = "GET" })
+	if typeof(response) == "table" and tonumber(response.StatusCode) == 200 then
+		return response.Body
+	end
+	error("Request failed: " .. url)
+end
+
+local function DownloadFile(url, extension)
+	extension = extension or url:match("%.(%a%a%a%a?)$") or url:match("%.(%a%a%a%a?)%?") or "png"
+	local file = "ayonlib_" .. url:gsub("%W", "_"):sub(-90) .. "." .. extension
+	if not isfile(file) then
+		writefile(file, Fetch(url))
+	end
+	return getcustomasset(file)
+end
+
+local function RemoteImage(source)
+	if typeof(source) == "string" and source:find("^https?://") then
+		return DownloadFile(source)
+	end
+	local icon = ResolveIcon(source)
+	return icon and icon.Image
+end
+
+local function SlideNote(slide, text)
+	return Create("TextLabel", {
+		Name = "Note",
+		BackgroundTransparency = 1,
+		FontFace = Theme.TabFont,
+		Size = UDim2.fromScale(1, 1),
+		Text = text,
+		TextColor3 = Paint.Text,
+		TextSize = Theme.DropdownValueSize,
+		TextTransparency = Paint.DropdownValueTransparency,
+		ZIndex = 7,
+		Parent = slide,
+	})
+end
+
+local function PlayBadge(parent, color, size)
+	local badge = Create("Frame", {
+		Name = "Play",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundColor3 = color,
+		BorderSizePixel = 0,
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = size,
+		ZIndex = 8,
+		Parent = parent,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(0, 9) }),
+	})
+	Create("ImageLabel", {
+		Name = "Icon",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundTransparency = 1,
+		ImageColor3 = Color3.new(1, 1, 1),
+		ImageContent = PathIcon("Play", 16) or Content.none,
+		Position = UDim2.fromScale(0.52, 0.5),
+		Size = UDim2.fromOffset(16, 16),
+		ZIndex = 9,
+		Parent = badge,
+	})
+	return badge
+end
+
+local Carousel = {}
+local ImageView = {}
+ImageView.__index = ImageView
+local VideoView = {}
+VideoView.__index = VideoView
+local DiscordInvite = {}
+DiscordInvite.__index = DiscordInvite
+
+function Section:_CreateCarousel(item, options, height)
+	local window = self.Window
+	local icon = self:_CreateViewRow(item, options, height + Theme.CarouselDots)
+	item.Index = 0
+	item.DotList = {}
+	item.Arrows = {}
+	item.Stage = Create("Frame", {
+		Name = "Stage",
+		BackgroundColor3 = Paint.Highlight,
+		BackgroundTransparency = 0.97,
+		BorderSizePixel = 0,
+		ClipsDescendants = true,
+		Position = UDim2.fromOffset(0, Theme.RowHeight),
+		Size = UDim2.new(1, 0, 0, height),
+		ZIndex = 6,
+		Parent = item.Button,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(0, 8) }),
+	})
+	item.Notice = SlideNote(item.Stage, Theme.SkinEmpty)
+	item.Dots = Create("Frame", {
+		Name = "Dots",
+		BackgroundTransparency = 1,
+		Position = UDim2.fromOffset(0, Theme.RowHeight + height + (Theme.CarouselDots - 6) / 2),
+		Size = UDim2.new(1, 0, 0, 6),
+		ZIndex = 6,
+		Parent = item.Button,
+	}, {
+		Create("UIListLayout", {
+			FillDirection = Enum.FillDirection.Horizontal,
+			HorizontalAlignment = Enum.HorizontalAlignment.Center,
+			Padding = UDim.new(0, 5),
+			SortOrder = Enum.SortOrder.LayoutOrder,
+		}),
+	})
+	for _, side in { -1, 1 } do
+		local button = Create("TextButton", {
+			Name = side < 0 and "Previous" or "Next",
+			AnchorPoint = Vector2.new(side < 0 and 0 or 1, 0.5),
+			AutoButtonColor = false,
+			BackgroundColor3 = Paint.Background,
+			BackgroundTransparency = 0.4,
+			Position = UDim2.new(side < 0 and 0 or 1, -side * 6, 0.5, 0),
+			Size = UDim2.fromOffset(Theme.CarouselButton, Theme.CarouselButton),
+			Text = "",
+			Visible = false,
+			ZIndex = 10,
+			Parent = item.Stage,
+		}, {
+			Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
+		})
+		local arrow = Create("ImageLabel", {
+			Name = "Arrow",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			BackgroundTransparency = 1,
+			ImageColor3 = Paint.Text,
+			ImageContent = PathIcon("Next", Theme.CarouselArrow) or Content.none,
+			Position = UDim2.fromScale(0.5, 0.5),
+			Rotation = side < 0 and 180 or 0,
+			Size = UDim2.fromOffset(Theme.CarouselArrow, Theme.CarouselArrow),
+			ZIndex = 11,
+			Parent = button,
+		})
+		local gradient = Accent(arrow, false)
+		window:_Connect(button.MouseEnter, function()
+			gradient.Enabled = true
+		end)
+		window:_OnLeave(button, function()
+			gradient.Enabled = false
+		end)
+		window:_Connect(button.MouseButton1Click, function()
+			item:_Go(item.Index + side, side)
+		end)
+		window:_Block(button)
+		item.Arrows[side] = button
+	end
+	return icon
+end
+
+function Carousel:_Load(list)
+	assert(typeof(list) == "table", "Expected a list")
+	self.Items = table.clone(list)
+	for _, dot in self.DotList do
+		dot:Destroy()
+	end
+	self.DotList = {}
+	if #self.Items > 1 then
+		for i = 1, math.min(#self.Items, 12) do
+			self.DotList[i] = Create("Frame", {
+				Name = "Dot",
+				BackgroundColor3 = Paint.Text,
+				BackgroundTransparency = 0.75,
+				BorderSizePixel = 0,
+				LayoutOrder = i,
+				Size = UDim2.fromOffset(6, 6),
+				ZIndex = 6,
+				Parent = self.Dots,
+			}, {
+				Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
+			})
+		end
+	end
+	for _, arrow in self.Arrows do
+		arrow.Visible = #self.Items > 1
+	end
+	self.Index = 0
+	self:_Go(1, 0)
+end
+
+function Carousel:_Go(index, side)
+	local count, old = #self.Items, self.Slide
+	self.Notice.Visible = count == 0
+	if count == 0 then
+		if old then
+			old:Destroy()
+			self.Slide = nil
+		end
+		return
+	end
+	index = (index - 1) % count + 1
+	if index == self.Index and old then
+		return
+	end
+	self.Index = index
+	local slide = Create("Frame", {
+		Name = "Slide",
+		BackgroundTransparency = 1,
+		ClipsDescendants = true,
+		Position = UDim2.fromScale(side, 0),
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = 7,
+		Parent = self.Stage,
+	})
+	self.Slide = slide
+	self:_Render(self.Items[index], slide)
+	if side ~= 0 then
+		Tween(slide, Theme.CarouselTime, { Position = UDim2.new() })
+	end
+	if old then
+		if side == 0 then
+			old:Destroy()
+		else
+			Tween(old, Theme.CarouselTime, { Position = UDim2.fromScale(-side, 0) }).Completed:Connect(function()
+				old:Destroy()
+			end)
+		end
+	end
+	local active = math.min(index, #self.DotList)
+	for i, dot in self.DotList do
+		Tween(dot, 0.2, { BackgroundTransparency = i == active and 0 or 0.75 })
+	end
+	if typeof(self.Callback) == "function" then
+		task.spawn(self.Callback, index)
+	end
+end
+
+function Carousel:Set(index)
+	assert(typeof(index) == "number", "Expected an index")
+	self:_Go(index, index >= self.Index and 1 or -1)
+end
+
+function Carousel:Get()
+	return self.Index
+end
+
+for name, method in Carousel do
+	ImageView[name] = method
+	VideoView[name] = method
+end
+ImageView.SetImages = Carousel._Load
+VideoView.SetVideos = Carousel._Load
+ImageView._Paint = PaintCharacterRow
+VideoView._Paint = PaintCharacterRow
+DiscordInvite._Paint = PaintCharacterRow
+
+function Section:CreateImage(options)
+	options = table.clone(options or {})
+	options.Title = options.Title or "Image"
+	local view = setmetatable({}, ImageView)
+	view.Crop = options.Fit == "Crop"
+	local icon = self:_CreateCarousel(view, options, options.Height or Theme.ImageHeight)
+	view:SetImages(options.Images or {})
+	view.Callback = options.Callback
+	view:_Paint(0)
+	self:_Register(view, icon)
+	return view
+end
+
+function ImageView:_Render(source, slide)
+	local note = SlideNote(slide, "Loading...")
+	local image = Create("ImageLabel", {
+		Name = "Image",
+		BackgroundTransparency = 1,
+		ImageTransparency = 1,
+		ScaleType = self.Crop and Enum.ScaleType.Crop or Enum.ScaleType.Fit,
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = 7,
+		Parent = slide,
+	})
+	task.spawn(function()
+		local ok, asset = pcall(RemoteImage, source)
+		if not slide.Parent then
+			return
+		end
+		if ok and asset then
+			image.Image = asset
+			note:Destroy()
+			Tween(image, 0.3, { ImageTransparency = 0 })
+		else
+			Language:Write(note, Theme.SkinFailed)
+		end
+	end)
+end
+
+local function YoutubeId(text)
+	if typeof(text) ~= "string" then
+		return nil
+	end
+	for _, pattern in { "youtu%.be/([%w_%-]+)", "[?&]v=([%w_%-]+)", "/shorts/([%w_%-]+)", "/embed/([%w_%-]+)", "/live/([%w_%-]+)" } do
+		local id = text:match(pattern)
+		if id then
+			return id
+		end
+	end
+	return #text == 11 and text:match("^[%w_%-]+$") or nil
+end
+
+function Section:CreateVideo(options)
+	options = table.clone(options or {})
+	options.Title = options.Title or "Video"
+	local view = setmetatable({}, VideoView)
+	local icon = self:_CreateCarousel(view, options, options.Height or Theme.VideoHeight)
+	view:SetVideos(options.Videos or {})
+	view.Callback = options.Callback
+	view:_Paint(0)
+	self:_Register(view, icon)
+	return view
+end
+
+function VideoView:_Render(entry, slide)
+	local source = typeof(entry) == "table" and (entry.Youtube or entry.Video) or entry
+	local id = YoutubeId(source)
+	if id then
+		self:_Youtube(id, slide)
+	else
+		self:_Clip(source, slide)
+	end
+end
+
+function VideoView:_Youtube(id, slide)
+	local url = "https://www.youtube.com/watch?v=" .. id
+	local note = SlideNote(slide, "Loading...")
+	local thumb = Create("ImageLabel", {
+		Name = "Thumbnail",
+		BackgroundTransparency = 1,
+		ImageTransparency = 1,
+		ScaleType = Enum.ScaleType.Crop,
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = 7,
+		Parent = slide,
+	})
+	Create("Frame", {
+		Name = "Shade",
+		BackgroundColor3 = Color3.new(),
+		BorderSizePixel = 0,
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = 8,
+		Parent = slide,
+	}, {
+		Create("UIGradient", {
+			Rotation = 90,
+			Transparency = NumberSequence.new({
+				NumberSequenceKeypoint.new(0, 1),
+				NumberSequenceKeypoint.new(0.45, 1),
+				NumberSequenceKeypoint.new(1, 0.15),
+			}),
+		}),
+	})
+	local title = Create("TextLabel", {
+		Name = "Title",
+		BackgroundTransparency = 1,
+		FontFace = Theme.TitleFont,
+		Literal = true,
+		Position = UDim2.new(0, 10, 1, -36),
+		Size = UDim2.new(1, -20, 0, 16),
+		Text = "",
+		TextColor3 = Color3.new(1, 1, 1),
+		TextSize = 13,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		ZIndex = 9,
+		Parent = slide,
+	})
+	local author = Create("TextLabel", {
+		Name = "Author",
+		BackgroundTransparency = 1,
+		FontFace = Theme.TabFont,
+		Literal = true,
+		Position = UDim2.new(0, 10, 1, -19),
+		Size = UDim2.new(1, -20, 0, 13),
+		Text = "",
+		TextColor3 = Color3.new(1, 1, 1),
+		TextSize = 11,
+		TextTransparency = 0.3,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		ZIndex = 9,
+		Parent = slide,
+	})
+	local badge = PlayBadge(slide, Color3.fromRGB(255, 0, 51), UDim2.fromOffset(44, 30))
+	badge.Position = UDim2.fromScale(0.5, 0.42)
+	local button = Create("TextButton", {
+		Name = "Open",
+		AutoButtonColor = false,
+		BackgroundTransparency = 1,
+		Size = UDim2.fromScale(1, 1),
+		Text = "",
+		ZIndex = 9,
+		Parent = slide,
+	})
+	local window = self.Section.Window
+	window:_Connect(button.MouseEnter, function()
+		Tween(badge, 0.15, { Size = UDim2.fromOffset(50, 34) })
+	end)
+	window:_OnLeave(button, function()
+		Tween(badge, 0.2, { Size = UDim2.fromOffset(44, 30) })
+	end)
+	window:_Connect(button.MouseButton1Click, function()
+		window.Library:Notify({ Content = CopyText(url) and "Copied! Paste it in your browser." or url, Icon = "video" })
+	end)
+	window:_Block(button)
+	task.spawn(function()
+		local ok, asset = pcall(DownloadFile, "https://i.ytimg.com/vi/" .. id .. "/hqdefault.jpg", "jpg")
+		if not slide.Parent then
+			return
+		end
+		if ok then
+			thumb.Image = asset
+			Tween(thumb, 0.3, { ImageTransparency = 0 })
+		end
+		note.Visible = not ok
+		if not ok then
+			Language:Write(note, Theme.SkinFailed)
+		end
+	end)
+	task.spawn(function()
+		local ok, data = pcall(function()
+			return HttpService:JSONDecode(Fetch("https://www.youtube.com/oembed?format=json&url=" .. HttpService:UrlEncode(url)))
+		end)
+		if ok and slide.Parent and typeof(data) == "table" then
+			title.Text = tostring(data.title or "")
+			author.Text = tostring(data.author_name or "")
+		end
+	end)
+end
+
+function VideoView:_Clip(source, slide)
+	local note = SlideNote(slide, "Loading...")
+	local frame = Create("VideoFrame", {
+		Name = "Video",
+		BackgroundColor3 = Color3.new(),
+		BackgroundTransparency = 1,
+		Looped = true,
+		Size = UDim2.fromScale(1, 1),
+		Volume = 0.5,
+		ZIndex = 7,
+		Parent = slide,
+	})
+	local badge = PlayBadge(slide, Color3.new(), UDim2.fromOffset(40, 40))
+	badge.BackgroundTransparency = 0.35
+	badge.UICorner.CornerRadius = UDim.new(1, 0)
+	badge.Visible = false
+	local button = Create("TextButton", {
+		Name = "Toggle",
+		AutoButtonColor = false,
+		BackgroundTransparency = 1,
+		Size = UDim2.fromScale(1, 1),
+		Text = "",
+		ZIndex = 9,
+		Parent = slide,
+	})
+	local window = self.Section.Window
+	window:_Connect(button.MouseButton1Click, function()
+		if frame.IsLoaded then
+			frame.Playing = not frame.Playing
+			badge.Visible = not frame.Playing
+		end
+	end)
+	window:_Block(button)
+	task.spawn(function()
+		local ok, asset = pcall(function()
+			if typeof(source) == "number" or typeof(source) == "string" and source:match("^%d+$") then
+				return "rbxassetid://" .. source
+			elseif typeof(source) == "string" and source:find("^https?://") then
+				return DownloadFile(source)
+			end
+			assert(typeof(source) == "string", "Expected a video")
+			return source
+		end)
+		if not slide.Parent then
+			return
+		end
+		if ok then
+			frame.Video = asset
+			local started = os.clock()
+			while slide.Parent and not frame.IsLoaded and os.clock() - started < 10 do
+				task.wait(0.1)
+			end
+		end
+		if not slide.Parent then
+			return
+		end
+		if ok and frame.IsLoaded then
+			note:Destroy()
+			frame.BackgroundTransparency = 0
+			badge.Visible = true
+		else
+			Language:Write(note, Theme.SkinFailed)
+		end
+	end)
+end
+
+local function Thousands(number, separator)
+	local text = tostring(math.floor(tonumber(number) or 0)):reverse():gsub("(%d%d%d)", "%1" .. separator):reverse()
+	return (text:gsub("^%" .. separator, ""))
+end
+
+function Section:CreateDiscord(options)
+	options = table.clone(options or {})
+	options.Title = options.Title or "Discord"
+	local window = self.Window
+	local invite = setmetatable({}, DiscordInvite)
+	invite.Url = options.Invite or Theme.Discord
+	invite.Code = assert(invite.Url:match("([%w%-]+)/?$"), "Expected a Discord invite")
+	local banner, size = Theme.InviteBanner, Theme.InviteIcon
+	local icon = self:_CreateViewRow(invite, options, Theme.InviteHeight)
+
+	invite.Card = Create("Frame", {
+		Name = "Card",
+		BackgroundColor3 = Paint.Dropdown,
+		BackgroundTransparency = 0.2,
+		BorderSizePixel = 0,
+		ClipsDescendants = true,
+		Position = UDim2.fromOffset(0, Theme.RowHeight),
+		Size = UDim2.new(1, 0, 0, Theme.InviteHeight),
+		ZIndex = 6,
+		Parent = invite.Button,
+	}, {
+		Create("UICorner", { CornerRadius = Paint.SectionCorner }),
+	})
+	invite.Banner = Create("ImageLabel", {
+		Name = "Banner",
+		BackgroundColor3 = Paint.AccentB,
+		BorderSizePixel = 0,
+		ImageTransparency = 1,
+		ScaleType = Enum.ScaleType.Crop,
+		Size = UDim2.new(1, 0, 0, banner),
+		ZIndex = 6,
+		Parent = invite.Card,
+	})
+	local ring = Create("Frame", {
+		Name = "Icon",
+		BackgroundColor3 = Paint.Dropdown,
+		BorderSizePixel = 0,
+		Position = UDim2.fromOffset(12, banner - size / 2),
+		Size = UDim2.fromOffset(size, size),
+		ZIndex = 7,
+		Parent = invite.Card,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
+	})
+	invite.Icon = Create("ImageLabel", {
+		Name = "Image",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundColor3 = Paint.AccentA,
+		BorderSizePixel = 0,
+		ImageTransparency = 1,
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.new(1, -6, 1, -6),
+		ZIndex = 8,
+		Parent = ring,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
+	})
+	invite.Name = Create("TextLabel", {
+		Name = "Server",
+		BackgroundTransparency = 1,
+		FontFace = Theme.TitleFont,
+		Position = UDim2.fromOffset(12, banner + size / 2 + 6),
+		Size = UDim2.new(1, -24, 0, 18),
+		Text = "Loading...",
+		TextColor3 = Paint.Text,
+		TextSize = 15,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		ZIndex = 7,
+		Parent = invite.Card,
+	})
+	invite.Counts = {}
+	local x = 12
+	for _, kind in { { "Online", Color3.fromRGB(35, 165, 90) }, { "Members", Color3.fromRGB(128, 132, 142) } } do
+		local holder = Create("Frame", {
+			Name = kind[1],
+			AutomaticSize = Enum.AutomaticSize.X,
+			BackgroundTransparency = 1,
+			Position = UDim2.fromOffset(x, banner + size / 2 + 28),
+			Size = UDim2.fromOffset(0, 14),
+			ZIndex = 7,
+			Parent = invite.Card,
+		}, {
+			Create("UIListLayout", {
+				FillDirection = Enum.FillDirection.Horizontal,
+				Padding = UDim.new(0, 5),
+				SortOrder = Enum.SortOrder.LayoutOrder,
+				VerticalAlignment = Enum.VerticalAlignment.Center,
+			}),
+		})
+		Create("Frame", {
+			Name = "Dot",
+			BackgroundColor3 = kind[2],
+			BorderSizePixel = 0,
+			Size = UDim2.fromOffset(8, 8),
+			ZIndex = 7,
+			Parent = holder,
+		}, {
+			Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
+		})
+		invite.Counts[kind[1]] = Create("TextLabel", {
+			Name = "Count",
+			AutomaticSize = Enum.AutomaticSize.X,
+			BackgroundTransparency = 1,
+			FontFace = Theme.TabFont,
+			LayoutOrder = 1,
+			Literal = true,
+			Size = UDim2.fromOffset(0, 14),
+			Text = "-",
+			TextColor3 = Paint.Text,
+			TextSize = 12,
+			TextTransparency = 0.3,
+			ZIndex = 7,
+			Parent = holder,
+		})
+		invite.Counts[kind[1] .. "Holder"] = holder
+		x += 92
+	end
+
+	local join = Create("Frame", {
+		Name = "Join",
+		AnchorPoint = Vector2.new(1, 0),
+		BackgroundColor3 = Paint.Highlight,
+		BorderSizePixel = 0,
+		Position = UDim2.new(1, -12, 0, banner + 8),
+		Size = UDim2.fromOffset(64, 26),
+		ZIndex = 7,
+		Parent = invite.Card,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(0, 7) }),
+	})
+	Accent(join, true)
+	Create("TextLabel", {
+		Name = "Label",
+		BackgroundTransparency = 1,
+		FontFace = Theme.KeyFont,
+		Size = UDim2.fromScale(1, 1),
+		Text = "Join",
+		TextColor3 = Paint.KnobOn,
+		TextSize = 13,
+		ZIndex = 8,
+		Parent = join,
+	})
+	local press = Create("TextButton", {
+		Name = "Button",
+		AutoButtonColor = false,
+		BackgroundTransparency = 1,
+		Size = UDim2.fromScale(1, 1),
+		Text = "",
+		ZIndex = 9,
+		Parent = join,
+	})
+	window:_Connect(press.MouseButton1Click, function()
+		local copied = CopyText(invite.Url)
+		task.spawn(OpenDiscordInvite, invite.Url)
+		window.Library:Notify({ Content = copied and "Link copied." or invite.Url, Icon = "chat" })
+	end)
+	window:_Block(press)
+	window:_Connect(Language.Changed.Event, function()
+		invite:_Write()
+	end)
+
+	invite:_Paint(0)
+	self:_Register(invite, icon)
+	task.spawn(function()
+		while invite.Card.Parent do
+			invite:Refresh()
+			task.wait(Theme.InviteRefresh)
+		end
+	end)
+	return invite
+end
+
+function DiscordInvite:_Write()
+	local portuguese = Language.Current == "Português"
+	local separator = portuguese and "." or ","
+	local online, members = self.Online, self.Members
+	self.Counts.Online.Text = online and Thousands(online, separator) .. " online" or "-"
+	self.Counts.Members.Text = members and Thousands(members, separator) .. (portuguese and " membros" or " members") or "-"
+	task.defer(function()
+		local holder = self.Counts.OnlineHolder
+		if holder.Parent then
+			self.Counts.MembersHolder.Position = UDim2.fromOffset(12 + holder.AbsoluteSize.X / self.Section.Window:_Unit() + 14, holder.Position.Y.Offset)
+		end
+	end)
+end
+
+function DiscordInvite:Refresh()
+	local ok, data = pcall(function()
+		return HttpService:JSONDecode(Fetch("https://discord.com/api/v10/invites/" .. self.Code .. "?with_counts=true"))
+	end)
+	if not self.Card.Parent then
+		return
+	end
+	local guild = ok and typeof(data) == "table" and data.guild
+	if typeof(guild) ~= "table" then
+		if not self.Loaded then
+			Language:Write(self.Name, "Couldn't load this server.")
+		end
+		return
+	end
+	Language:Write(self.Name, tostring(guild.name or ""), true)
+	self.Online, self.Members = data.approximate_presence_count, data.approximate_member_count
+	self:_Write()
+	if self.Loaded then
+		return
+	end
+	self.Loaded = true
+	local cdn = "https://cdn.discordapp.com/"
+	for _, image in {
+		{ self.Icon, guild.icon and cdn .. "icons/" .. guild.id .. "/" .. guild.icon .. ".png?size=128" },
+		{ self.Banner, guild.banner and cdn .. "banners/" .. guild.id .. "/" .. guild.banner .. ".png?size=600"
+			or guild.splash and cdn .. "splashes/" .. guild.id .. "/" .. guild.splash .. ".png?size=600" },
+	} do
+		if image[2] then
+			task.spawn(function()
+				local found, asset = pcall(DownloadFile, image[2], "png")
+				if found and image[1].Parent then
+					image[1].Image = asset
+					Tween(image[1], 0.3, { ImageTransparency = 0 })
+				end
+			end)
+		end
+	end
+end
+
+local function Draggable(library, handle, frame, clicked)
+	local held, start, origin, moved
+	table.insert(library.Connections, handle.InputBegan:Connect(function(input)
+		if not held and IsPointer(input) then
+			held, start, origin, moved = input, input.Position, Offset(frame), false
+		end
+	end))
+	table.insert(library.Connections, UserInputService.InputChanged:Connect(function(input)
+		if not held or input ~= held and not (input.UserInputType == Enum.UserInputType.MouseMovement and held.UserInputType == Enum.UserInputType.MouseButton1) then
+			return
+		end
+		local delta = Vector2.new(input.Position.X - start.X, input.Position.Y - start.Y)
+		moved = moved or delta.Magnitude > 6
+		if moved then
+			local position = ClampPosition(origin + delta, frame.AbsoluteSize, library:Bounds())
+			frame.Position = UDim2.fromOffset(math.round(position.X), math.round(position.Y))
+		end
+	end))
+	table.insert(library.Connections, UserInputService.InputEnded:Connect(function(input)
+		if held and (input == held or input.UserInputType == held.UserInputType and input.UserInputType ~= Enum.UserInputType.Touch) then
+			held = nil
+			if not moved and clicked then
+				clicked()
+			end
+		end
+	end))
+end
+
+function Library:_BuildInfo()
+	self.InfoEnabled = true
+	self.InfoRows = {}
+	self.Info = Create("Frame", {
+		Name = "Functions",
+		Active = true,
+		AutomaticSize = Enum.AutomaticSize.Y,
+		BackgroundColor3 = Paint.Panel,
+		BackgroundTransparency = Theme.NoteTransparency,
+		BorderSizePixel = 0,
+		Position = UDim2.fromOffset(Theme.NoteMargin, 140),
+		Size = UDim2.fromOffset(Theme.InfoWidth, 0),
+		Visible = false,
+		ZIndex = Theme.NoteLayer,
+		Parent = self.Gui,
+	}, {
+		Create("UICorner", { CornerRadius = Paint.OptionsCorner }),
+		Create("UIShadow", {
+			Color = Paint.Shadow,
+			Transparency = Theme.NoteShadow,
+			BlurRadius = UDim.new(0, Theme.NoteShadowBlur),
+		}),
+		Create("UIScale", { Scale = self.Fit }),
+		Create("UIPadding", {
+			PaddingTop = UDim.new(0, 10),
+			PaddingBottom = UDim.new(0, 10),
+			PaddingLeft = UDim.new(0, 12),
+			PaddingRight = UDim.new(0, 12),
+		}),
+		Create("UIListLayout", {
+			Padding = UDim.new(0, 4),
+			SortOrder = Enum.SortOrder.LayoutOrder,
+		}),
+	})
+	local header = Create("Frame", {
+		Name = "Header",
+		BackgroundTransparency = 1,
+		LayoutOrder = 0,
+		Size = UDim2.new(1, 0, 0, 20),
+		ZIndex = Theme.NoteLayer + 1,
+		Parent = self.Info,
+	})
+	local logo = BrandImage()
+	if logo then
+		Create("ImageLabel", {
+			Name = "Logo",
+			AnchorPoint = Vector2.new(0, 0.5),
+			BackgroundTransparency = 1,
+			Image = logo,
+			Position = UDim2.fromScale(0, 0.5),
+			ScaleType = Enum.ScaleType.Fit,
+			Size = UDim2.fromOffset(16, 16),
+			ZIndex = Theme.NoteLayer + 1,
+			Parent = header,
+		})
+	end
+	Create("TextLabel", {
+		Name = "Title",
+		BackgroundTransparency = 1,
+		FontFace = Theme.TitleFont,
+		Position = UDim2.fromOffset(logo and 22 or 0, 0),
+		Size = UDim2.new(1, logo and -22 or 0, 1, 0),
+		Text = "Functions",
+		TextColor3 = Paint.Text,
+		TextSize = 13,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		ZIndex = Theme.NoteLayer + 1,
+		Parent = header,
+	})
+	local line = Create("Frame", {
+		Name = "Line",
+		BackgroundColor3 = Paint.Highlight,
+		BorderSizePixel = 0,
+		LayoutOrder = 1,
+		Size = UDim2.new(1, 0, 0, 2),
+		ZIndex = Theme.NoteLayer + 1,
+		Parent = self.Info,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
+	})
+	Accent(line, true)
+	self.InfoEmpty = Create("TextLabel", {
+		Name = "Empty",
+		BackgroundTransparency = 1,
+		FontFace = Theme.TabFont,
+		LayoutOrder = 2,
+		Size = UDim2.new(1, 0, 0, Theme.InfoRow),
+		Text = "Nothing is on yet.",
+		TextColor3 = Paint.Text,
+		TextSize = 12,
+		TextTransparency = Theme.DashLabelDim,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		ZIndex = Theme.NoteLayer + 1,
+		Parent = self.Info,
+	})
+	Draggable(self, self.Info, self.Info)
+end
+
+function Library:_InfoRow(index)
+	local frame = Create("Frame", {
+		Name = "Function",
+		BackgroundTransparency = 1,
+		LayoutOrder = 2 + index,
+		Size = UDim2.new(1, 0, 0, Theme.InfoRow),
+		ZIndex = Theme.NoteLayer + 1,
+		Parent = self.Info,
+	})
+	local dot = Create("Frame", {
+		Name = "Dot",
+		AnchorPoint = Vector2.new(0, 0.5),
+		BackgroundColor3 = Paint.Highlight,
+		BorderSizePixel = 0,
+		Position = UDim2.fromScale(0, 0.5),
+		Size = UDim2.fromOffset(6, 6),
+		ZIndex = Theme.NoteLayer + 1,
+		Parent = frame,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
+	})
+	Accent(dot, true)
+	local label = Create("TextLabel", {
+		Name = "Title",
+		BackgroundTransparency = 1,
+		FontFace = Theme.TabFont,
+		Position = UDim2.fromOffset(14, 0),
+		Size = UDim2.new(1, -14, 1, 0),
+		Text = "",
+		TextColor3 = Paint.Text,
+		TextSize = 12,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		ZIndex = Theme.NoteLayer + 1,
+		Parent = frame,
+	})
+	return { Frame = frame, Label = label }
+end
+
+function Library:_RefreshInfo()
+	local info = self.Info
+	if not info or self.Destroyed then
+		return
+	end
+	local hidden = #self.Windows > 0
+	local names = {}
+	for _, window in self.Windows do
+		hidden = hidden and window.Concealed == true
+		for _, entry in window.SearchItems or {} do
+			local item = entry.Component
+			if item and getmetatable(item) == Toggle and item.Value then
+				table.insert(names, Language:Source(item.Title))
+			end
+		end
+	end
+	for i, name in names do
+		local row = self.InfoRows[i] or self:_InfoRow(i)
+		self.InfoRows[i] = row
+		Language:Write(row.Label, name)
+		row.Frame.Visible = true
+	end
+	for i = #names + 1, #self.InfoRows do
+		self.InfoRows[i].Frame.Visible = false
+	end
+	self.InfoEmpty.Visible = #names == 0
+	local show = hidden and self.InfoEnabled
+	if show and not info.Visible then
+		info.Visible = true
+		info.UIScale.Scale = self.Fit * 0.85
+		Tween(info.UIScale, 0.3, { Scale = self.Fit }, Enum.EasingStyle.Back)
+	elseif not show then
+		info.Visible = false
+	end
+end
+
+function Library:SetFunctionsInfo(state)
+	self.InfoEnabled = state ~= false
+	self:_RefreshInfo()
+end
+
+function Library:_BuildMobile()
+	self.Mobile = Create("ImageButton", {
+		Name = "Open",
+		AutoButtonColor = false,
+		BackgroundColor3 = Paint.Panel,
+		BackgroundTransparency = 0.1,
+		Image = "",
+		Position = UDim2.fromOffset(Theme.NoteMargin, 70),
+		Size = UDim2.fromOffset(Theme.MobileSize, Theme.MobileSize),
+		Visible = UserInputService.TouchEnabled,
+		ZIndex = Theme.NoteLayer + 2,
+		Parent = self.Gui,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
+		Create("UIScale", { Scale = self.Fit }),
+	})
+	Accent(Create("UIStroke", { Color = Paint.Highlight, Thickness = 1.5, Parent = self.Mobile }), true)
+	local logo = BrandImage()
+	if logo then
+		Create("ImageLabel", {
+			Name = "Logo",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			BackgroundTransparency = 1,
+			Image = logo,
+			Position = UDim2.fromScale(0.5, 0.5),
+			ScaleType = Enum.ScaleType.Fit,
+			Size = UDim2.fromScale(0.62, 0.62),
+			ZIndex = Theme.NoteLayer + 3,
+			Parent = self.Mobile,
+		})
+	else
+		Create("TextLabel", {
+			Name = "Logo",
+			BackgroundTransparency = 1,
+			FontFace = Theme.TitleFont,
+			Literal = true,
+			Size = UDim2.fromScale(1, 1),
+			Text = "A",
+			TextColor3 = Paint.Text,
+			TextSize = 20,
+			ZIndex = Theme.NoteLayer + 3,
+			Parent = self.Mobile,
+		})
+	end
+	Draggable(self, self.Mobile, self.Mobile, function()
+		self:_ToggleVisible()
+	end)
+end
+
+function Library:SetMobileButton(state)
+	self.Mobile.Visible = state == true
+end
+
 Lock.Extend(Tab, function(tab)
 	return tab.Window, tab.Page
 end)
 Lock.Extend(Section, function(section)
 	return section.Window, section.Frame
 end)
-for _, class in { Toggle, Button, Input, Progress, Comment, UpdateLog, Slider, Dropdown, KeyBind, ColorPicker, BodySelector, SkinChanger, Esp } do
+for _, class in { Toggle, Button, Input, Progress, Comment, UpdateLog, Slider, Dropdown, KeyBind, ColorPicker, BodySelector, SkinChanger, Esp, ImageView, VideoView, DiscordInvite } do
 	Lock.Extend(class, function(item)
 		return item.Section.Window, item.Button
 	end)
 end
-for _, name in { "Toggle", "Button", "Input", "ProgressBar", "Comment", "UpdateLog", "Slider", "Dropdown", "KeyBind", "ColorPicker", "BodySelector", "SkinChanger", "ESP" } do
+for _, name in { "Toggle", "Button", "Input", "ProgressBar", "Comment", "UpdateLog", "Slider", "Dropdown", "KeyBind", "ColorPicker", "BodySelector", "SkinChanger", "ESP", "Image", "Video", "Discord" } do
 	local create = Section["Create" .. name]
 	Section["Create" .. name] = function(self, options)
 		local item = create(self, options)
@@ -9426,6 +10528,7 @@ function Window:SetVisible(state)
 		return
 	end
 	self.Concealed = not state
+	self.Library:_RefreshInfo()
 	if self.Opening then
 		self.Frame.Visible = state
 		return
@@ -9466,6 +10569,7 @@ function Window:Destroy()
 	if index then
 		table.remove(list, index)
 	end
+	self.Library:_RefreshInfo()
 end
 
 function Library:_ToggleVisible()
@@ -9487,8 +10591,6 @@ function Library:SetStreamMode(state)
 		return
 	end
 	self.StreamMode = state
-	for _, window in self.Windows do
-	end
 	if state then
 		local box = UserInputService:GetFocusedTextBox()
 		if box and box:IsDescendantOf(self.Gui) then
@@ -10067,6 +11169,9 @@ function Library:Destroy()
 	self.Destroyed = true
 	self.StreamInput:Disconnect()
 	self.KeyChanged:Destroy()
+	for _, connection in self.Connections do
+		connection:Disconnect()
+	end
 	for i = #self.Windows, 1, -1 do
 		self.Windows[i]:Destroy()
 	end
