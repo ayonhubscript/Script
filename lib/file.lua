@@ -359,7 +359,7 @@ local Theme = {
 	KnobOff = Color3.fromRGB(255, 255, 255),
 	KnobSlider = Color3.fromRGB(255, 255, 255),
 	Liquid = 0,
-	Discord = "https://discord.gg/xjtkvbRhkt",
+	Discord = "https://discord.gg/5XREza7HQY",
 	Website = "millionhub.pro",
 }
 
