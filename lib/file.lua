@@ -111,6 +111,7 @@ local Theme = {
 	TitleFade = 0.6,
 	StreamKey = Enum.KeyCode.F6,
 	ToggleKey = Enum.KeyCode.RightShift,
+	KeyFile = "ayonlib_key.txt",
 	CommentPadding = 5,
 	CommentGap = 4,
 	CommentTextSize = 12,
@@ -3678,7 +3679,10 @@ function Library.new()
 	local self = setmetatable({}, Library)
 	self.Windows = {}
 	self.StreamMode = false
-	self.ToggleKey = Theme.ToggleKey
+	local saved = Library._SavedKey()
+	self.SavedKey = saved ~= nil
+	self.ToggleKey = saved or Theme.ToggleKey
+	self.KeyChanged = Instance.new("BindableEvent")
 	self.StreamCallbacks = {}
 	self.Notes = {}
 	self.Gui = Create("ScreenGui", {
@@ -3714,6 +3718,22 @@ function Library.new()
 		end
 	end)
 	return self
+end
+
+function Library._SavedKey()
+	local ok, key = pcall(function()
+		return isfile(Theme.KeyFile) and KeyBind.Resolve(readfile(Theme.KeyFile))
+	end)
+	return ok and key or nil
+end
+
+function Library:SetToggleKey(key)
+	self.ToggleKey = KeyBind.Resolve(key)
+	self.SavedKey = true
+	if typeof(writefile) == "function" then
+		pcall(writefile, Theme.KeyFile, self.ToggleKey and self.ToggleKey.Name or "")
+	end
+	self.KeyChanged:Fire()
 end
 
 function Library:Bounds()
@@ -3920,7 +3940,7 @@ end
 
 function Library:CreateWindow(options)
 	options = options or {}
-	if options.ToggleKey then
+	if options.ToggleKey and not self.SavedKey then
 		self.ToggleKey = KeyBind.Resolve(options.ToggleKey)
 	end
 
@@ -6019,7 +6039,7 @@ function Window:_BuildDashboard()
 			place.Text = info.Name
 		end
 	end)
-	local key
+	local key, rebind, refresh
 	if UserInputService.KeyboardEnabled then
 		key = DashLabel(hero, {
 			Literal = true,
@@ -6031,6 +6051,46 @@ function Window:_BuildDashboard()
 			TextTransparency = 0.25,
 			TextXAlignment = Enum.TextXAlignment.Center,
 		})
+		local gradient = Accent(key, false)
+		rebind = Create("TextButton", {
+			Name = "Rebind",
+			AnchorPoint = key.AnchorPoint,
+			AutoButtonColor = false,
+			BackgroundTransparency = 1,
+			Position = key.Position - UDim2.fromOffset(0, 4),
+			Size = key.Size + UDim2.fromOffset(0, 8),
+			Text = "",
+			ZIndex = 7,
+			Parent = hero,
+		})
+		local function listen(state)
+			self.Binding = state and rebind or self.Binding ~= rebind and self.Binding or nil
+			gradient.Enabled = state
+			refresh()
+		end
+		self:_Block(rebind)
+		self:_Connect(rebind.MouseEnter, function()
+			gradient.Enabled = true
+		end)
+		self:_OnLeave(rebind, function()
+			gradient.Enabled = self.Binding == rebind
+		end)
+		self:_Connect(rebind.MouseButton1Click, function()
+			listen(self.Binding ~= rebind)
+		end)
+		self:_Connect(UserInputService.InputBegan, function(input)
+			if self.Binding ~= rebind then
+				return
+			end
+			if IsPointer(input) and not Contains(rebind, input.Position) then
+				listen(false)
+			elseif input.UserInputType == Enum.UserInputType.Keyboard then
+				if input.KeyCode ~= Enum.KeyCode.Escape then
+					self.Library:SetToggleKey(input.KeyCode)
+				end
+				task.defer(listen, false)
+			end
+		end)
 	end
 	self:_BuildLanguageSwitch(hero, side, UDim2.new(1, -inset, 0, 13))
 
@@ -6077,7 +6137,7 @@ function Window:_BuildDashboard()
 	end
 
 	local started, elapsed, frames = os.clock(), 0, 0
-	local function refresh()
+	function refresh()
 		local ok, ping = pcall(function()
 			return game:GetService("Stats").Network.ServerStatsItem["Data Ping"]:GetValue()
 		end)
@@ -6085,11 +6145,13 @@ function Window:_BuildDashboard()
 		tiles.Players.Text = #Players:GetPlayers() .. "/" .. Players.MaxPlayers
 		tiles.Session.Text = Clock(os.clock() - started)
 		if key then
-			key.Text = self.Library.ToggleKey and Language:Translate(KeyBind.Name(self.Library.ToggleKey)) or "-"
+			local name = self.Library.ToggleKey and Language:Translate(KeyBind.Name(self.Library.ToggleKey)) or "-"
+			key.Text = self.Binding == rebind and Theme.KeyListening or name
 		end
 	end
 	refresh()
 	self:_Connect(Language.Changed.Event, refresh)
+	self:_Connect(self.Library.KeyChanged.Event, refresh)
 	self:_Connect(RunService.RenderStepped, function(delta)
 		elapsed += delta
 		frames += 1
@@ -10142,6 +10204,7 @@ function Library:Destroy()
 	end
 	self.Destroyed = true
 	self.StreamInput:Disconnect()
+	self.KeyChanged:Destroy()
 	for i = #self.Windows, 1, -1 do
 		self.Windows[i]:Destroy()
 	end
