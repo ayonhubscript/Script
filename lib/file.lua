@@ -2729,7 +2729,18 @@ for source, text in {
 end
 Language:Load()
 
+local GetIdentity = getthreadidentity or getidentity or get_thread_identity
+local SetIdentity = setthreadidentity or setidentity or set_thread_identity
+local Identity = GetIdentity and SetIdentity and GetIdentity()
+
+local function Guard()
+	if Identity and GetIdentity() ~= Identity then
+		SetIdentity(Identity)
+	end
+end
+
 local function Create(class, props, children)
+	Guard()
 	local inst = Instance.new(class)
 	for k, v in props or {} do
 		if k ~= "Parent" and k ~= "Literal" then
@@ -2755,6 +2766,7 @@ local function Create(class, props, children)
 end
 
 local function Tween(inst, time, props, style, direction)
+	Guard()
 	local tween = TweenService:Create(inst, TweenInfo.new(time, style or Enum.EasingStyle.Quint, direction or Enum.EasingDirection.Out), props)
 	tween:Play()
 	return tween
