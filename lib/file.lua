@@ -10957,7 +10957,7 @@ function KeyScreen:Submit()
 		self:_Say("This key is not valid. Check it and try again.")
 		return
 	end
-	self:_Say("Key accepted! Welcome to ayonlib.")
+	self:_Say("Key accepted.")
 	task.delay(Theme.KeyDelay, function()
 		self:_Leave(true)
 	end)
