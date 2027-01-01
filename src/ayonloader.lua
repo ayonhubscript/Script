@@ -1,5 +1,5 @@
 local HttpService = game:GetService("HttpService")
-local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/ayonhubscript/Script/main/lib/file.lua"))()
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/ayonhubscript/Script/0ed5a55b2fbea6c8bb22f24df918c7e74ed418d4/lib/file.lua"))()
 
 local Api = "https://api.luaprotect.dev/v2/keys/check/"
 local Token = "LUAP-rq_jchhSEmIMQrSNN72RIgk9zM31B0Z2VGZlZ7_K9EY"
