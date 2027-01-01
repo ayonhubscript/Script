@@ -1,18 +1,17 @@
+local HttpService = game:GetService("HttpService")
 local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/ayonhubscript/Script/main/lib/file.lua"))()
+
+local Api = "https://api.luaprotect.dev/v2/keys/check/"
+local Token = "LUAP-rq_jchhSEmIMQrSNN72RIgk9zM31B0Z2VGZlZ7_K9EY"
+local File = "ayonhub_key.txt"
 
 local Games = {
 	[10771959469] = {
-		Free = "https://cdn.luaprotect.dev/u/776d3a/5YivaeYuWKZ--Tv2",
-		Premium = "https://cdn.luaprotect.dev/u/776d3a/TaCL-XgQSLwjslTq",
+		{ Script = "TaCL-XgQSLwjslTq", Url = "https://cdn.luaprotect.dev/u/776d3a/TaCL-XgQSLwjslTq" },
+		{ Script = "5YivaeYuWKZ--Tv2", Url = "https://cdn.luaprotect.dev/u/776d3a/5YivaeYuWKZ--Tv2" },
 	},
 }
 
-local Tiers = {
-	{ "AYON-", "Premium" },
-	{ "LP-", "Free" },
-}
-
-local File = "ayonhub_key.txt"
 local Game = Games[game.GameId]
 
 if not Game then
@@ -20,14 +19,22 @@ if not Game then
 	return
 end
 
-local function Tier(key)
-	key = key:upper()
-	for _, tier in Tiers do
-		if key:sub(1, #tier[1]) == tier[1] then
-			return tier[2]
-		end
+local Send = request or http_request or (syn and syn.request) or (http and http.request)
+
+local function Check(key, script)
+	local ok, response = pcall(Send, {
+		Url = Api .. HttpService:UrlEncode(key) .. "?scriptId=" .. script,
+		Method = "GET",
+		Headers = { Authorization = "Bearer " .. Token },
+	})
+	if not ok or typeof(response) ~= "table" then
+		return nil
 	end
-	return nil
+	local decoded, data = pcall(HttpService.JSONDecode, HttpService, response.Body)
+	if not decoded or typeof(data) ~= "table" then
+		return nil
+	end
+	return data.valid == true
 end
 
 local Chosen
@@ -35,16 +42,27 @@ local Chosen
 local Screen = Library:CreateKeySystem({
 	Title = "Ayon Hub",
 	Verify = function(key)
-		Chosen = Tier(key) and key or nil
-		return Chosen ~= nil
+		Chosen = nil
+		for _, entry in Game do
+			local valid = Check(key, entry.Script)
+			if valid == nil then
+				Library:Notify({ Content = "Couldn't check your key. Try again in a moment." })
+				return false
+			end
+			if valid then
+				Chosen = { Key = key, Url = entry.Url }
+				return true
+			end
+		end
+		return false
 	end,
 	Callback = function()
 		if typeof(writefile) == "function" then
-			pcall(writefile, File, Chosen)
+			pcall(writefile, File, Chosen.Key)
 		end
-		getgenv().script_key = Chosen
+		getgenv().script_key = Chosen.Key
 		Library:Destroy()
-		loadstring(game:HttpGet(Game[Tier(Chosen)]))()
+		loadstring(game:HttpGet(Chosen.Url))()
 	end,
 })
 
