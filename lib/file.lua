@@ -374,6 +374,7 @@ local Theme = {
 	KnobSlider = Color3.fromRGB(255, 255, 255),
 	Liquid = 0,
 	Discord = "https://discord.gg/5XREza7HQY",
+	KeyLink = "https://discord.gg/ryeHuJTGvU",
 }
 
 local Paths = {
@@ -10826,12 +10827,13 @@ function Library:AddTranslations(phrases)
 	Language:Refresh()
 end
 
-function Window:_Invite()
-	local copied = CopyText(Theme.Discord)
+function Window:_Invite(link)
+	link = link or Theme.Discord
+	local copied = CopyText(link)
 	if not self.OpeningInvite then
 		self.OpeningInvite = true
 		task.spawn(function()
-			OpenDiscordInvite(Theme.Discord)
+			OpenDiscordInvite(link)
 			task.wait(Theme.InviteCooldown)
 			self.OpeningInvite = false
 		end)
@@ -10979,9 +10981,10 @@ function KeyScreen:_Say(text)
 	self.Library:Notify({ Content = text })
 end
 
-function KeyScreen:_Guide(text)
-	local copied = self:_Invite()
-	self:_Say(copied and text or "Join our Discord: " .. Theme.Discord:gsub("^https?://", ""))
+function KeyScreen:_Guide(text, link)
+	link = link or Theme.Discord
+	local copied = self:_Invite(link)
+	self:_Say(copied and text or "Join our Discord: " .. link:gsub("^https?://", ""))
 end
 
 function KeyScreen:_Check(key)
@@ -11163,7 +11166,7 @@ function KeyScreen:_Build()
 		self:_Guide("You can buy your key on our Discord. I copied the link for you.")
 	end)
 	self.GetButton = self:_Button("Get Key", "Key", UDim2.new(0.5, Theme.KeyGap / 2, 0, y), half, function()
-		self:_Guide("You can get your key on our Discord. I copied the link for you.")
+		self:_Guide("You can get your key on our Discord. I copied the link for you.", self.KeyLink)
 	end)
 	return y + height + margin
 end
@@ -11181,6 +11184,7 @@ function Library:CreateKeySystem(options)
 	screen.Library = self
 	screen.Keys = keys
 	screen.Verify = options.Verify
+	screen.KeyLink = options.KeyLink or Theme.KeyLink
 	screen.Callback = options.Callback
 	screen.Connections = {}
 	screen.SearchItems = {}
