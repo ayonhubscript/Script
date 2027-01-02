@@ -288,6 +288,7 @@ local Theme = {
 	OptionTextX = 8,
 	OptionTextSize = 13,
 	OptionCheck = 12,
+	OptionIcon = 14,
 	OptionIdle = 0.6,
 	OptionHover = 0.3,
 	ButtonArrow = 14,
@@ -6987,6 +6988,13 @@ function Section:CreateDropdown(options)
 	dropdown.Section = self
 	dropdown.Window = window
 	dropdown.Options = table.clone(options.Options)
+	dropdown.OptionIcons = {}
+	for index, option in dropdown.Options do
+		if typeof(option) == "table" then
+			dropdown.Options[index] = option.Name
+			dropdown.OptionIcons[option.Name] = ResolveIcon(option.Icon)
+		end
+	end
 	dropdown.Multi = options.Multi == true
 	dropdown.Literal = options.Translate == false
 	dropdown.Searchable = options.Search == true or options.Search == nil and #dropdown.Options > Theme.OptionMax
@@ -7060,6 +7068,19 @@ function Section:CreateDropdown(options)
 		TextSize = Theme.DropdownValueSize,
 		TextTruncate = Enum.TextTruncate.AtEnd,
 		TextXAlignment = Enum.TextXAlignment.Left,
+		ZIndex = 6,
+		Parent = dropdown.Labels,
+	})
+	dropdown.ValueIcon = Create("ImageLabel", {
+		Name = "ValueIcon",
+		AnchorPoint = Vector2.new(0, 0.5),
+		BackgroundTransparency = 1,
+		ImageColor3 = Paint.Text,
+		ImageTransparency = Paint.DropdownValueTransparency,
+		Position = UDim2.fromScale(0, 0.5),
+		ScaleType = Enum.ScaleType.Fit,
+		Size = UDim2.fromOffset(Theme.OptionIcon, Theme.OptionIcon),
+		Visible = false,
 		ZIndex = 6,
 		Parent = dropdown.Labels,
 	})
@@ -7168,11 +7189,31 @@ function Dropdown:_CreateRow(option, index)
 		Parent = self.List,
 	})
 
+	local icon = self.OptionIcons and self.OptionIcons[option]
+	local textX = Theme.OptionTextX + (icon and Theme.OptionIcon + 6 or 0)
+	if icon then
+		row.Icon = Create("ImageLabel", {
+			Name = "Icon",
+			AnchorPoint = Vector2.new(0, 0.5),
+			BackgroundTransparency = 1,
+			Image = icon.Image,
+			ImageRectOffset = icon.ImageRectOffset or Vector2.zero,
+			ImageRectSize = icon.ImageRectSize or Vector2.zero,
+			ImageColor3 = Paint.Text,
+			ImageTransparency = 1,
+			Position = UDim2.new(0, Theme.OptionTextX, 0.5, 0),
+			ScaleType = Enum.ScaleType.Fit,
+			Size = UDim2.fromOffset(Theme.OptionIcon, Theme.OptionIcon),
+			ZIndex = 52,
+			Parent = row.Button,
+		})
+	end
+
 	row.Title = Create("TextLabel", {
 		Name = "Title",
 		BackgroundTransparency = 1,
-		Position = UDim2.fromOffset(Theme.OptionTextX, 0),
-		Size = UDim2.new(1, -Theme.OptionTextX * 3 - Theme.OptionCheck, 1, 0),
+		Position = UDim2.fromOffset(textX, 0),
+		Size = UDim2.new(1, -textX - Theme.OptionTextX * 2 - Theme.OptionCheck, 1, 0),
 		FontFace = Theme.TabFont,
 		Text = tostring(option),
 		Literal = self.Literal,
@@ -7219,6 +7260,9 @@ function Dropdown:_PaintRow(row, time)
 	local selected = self.Selected[row.Option] == true
 	local alpha = selected and Theme.RowActive or row.Hovered and Theme.OptionHover or Theme.OptionIdle
 	Tween(row.Title, time, { TextTransparency = self.Opened and alpha or 1 })
+	if row.Icon then
+		Tween(row.Icon, time, { ImageTransparency = self.Opened and alpha or 1 })
+	end
 	Tween(row.Check, time, { ImageTransparency = self.Opened and selected and Theme.RowActive or 1 })
 end
 
@@ -7240,6 +7284,15 @@ function Dropdown:_Refresh(time)
 		self:_PaintRow(row, time)
 	end
 	Language:Write(self.Label, #names > 1 and Theme.DropdownMany:format(#names) or names[1] or Theme.DropdownEmpty, self.Literal and #names == 1)
+	if self.ValueIcon then
+		local icon = #names == 1 and self.OptionIcons[names[1]]
+		self.ValueIcon.Visible = icon and true or false
+		if icon then
+			self.ValueIcon.Image = icon.Image
+			self.ValueIcon.ImageRectOffset = icon.ImageRectOffset or Vector2.zero
+			self.ValueIcon.ImageRectSize = icon.ImageRectSize or Vector2.zero
+		end
+	end
 	self:_FitLabels()
 end
 
@@ -7253,13 +7306,17 @@ function Dropdown:_FitLabels()
 
 	title.Size = UDim2.new(0, 4096, 1, 0)
 	label.Size = UDim2.new(0, 4096, 1, 0)
-	local limit = math.max(space * Theme.DropdownValueScale, space - title.TextBounds.X / unit - Theme.DropdownValueGap)
+	local icon = self.ValueIcon and self.ValueIcon.Visible and Theme.OptionIcon + 5 or 0
+	local limit = math.max(space * Theme.DropdownValueScale, space - title.TextBounds.X / unit - Theme.DropdownValueGap) - icon
 	local width = math.floor(math.min(math.ceil(label.TextBounds.X / unit) + 1, limit))
 	local origin = labels.AbsolutePosition.X
 	local x = (math.floor(origin + (space - width) * unit) - origin) / unit
 	label.Position = UDim2.fromOffset(x, 0)
 	label.Size = UDim2.new(0, width, 1, 0)
-	title.Size = UDim2.new(0, math.max(0, x - Theme.DropdownValueGap), 1, 0)
+	if icon > 0 then
+		self.ValueIcon.Position = UDim2.new(0, x - icon, 0.5, 0)
+	end
+	title.Size = UDim2.new(0, math.max(0, x - icon - Theme.DropdownValueGap), 1, 0)
 end
 
 function Dropdown:Get()
